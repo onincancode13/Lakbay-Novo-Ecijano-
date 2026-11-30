@@ -1207,9 +1207,107 @@
         @media (max-width: 460px) {
             .yearbook-grid, .donut-legend { grid-template-columns: 1fr; }
         }
+
+        /* ==================== SKIP TO CONTENT ==================== */
+        .skip-to-content {
+            position: absolute;
+            top: -100%;
+            left: 16px;
+            z-index: 9999;
+            background: var(--dot-blue);
+            color: var(--white);
+            padding: 12px 24px;
+            border-radius: 0 0 8px 8px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            text-decoration: none;
+            transition: top 0.2s ease;
+        }
+        .skip-to-content:focus { top: 0; }
+
+        /* ==================== HAMBURGER MENU ==================== */
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            gap: 5px;
+            width: 40px;
+            height: 40px;
+            background: none;
+            border: 2px solid var(--dot-blue);
+            border-radius: 8px;
+            cursor: pointer;
+            padding: 8px;
+            transition: background 0.2s ease;
+        }
+        .hamburger:hover { background: var(--bg-light); }
+        .hamburger span {
+            display: block;
+            width: 100%;
+            height: 2.5px;
+            background: var(--dot-blue);
+            border-radius: 2px;
+            transition: transform 0.3s ease, opacity 0.3s ease;
+        }
+        .hamburger.active span:nth-child(1) { transform: translateY(7.5px) rotate(45deg); }
+        .hamburger.active span:nth-child(2) { opacity: 0; }
+        .hamburger.active span:nth-child(3) { transform: translateY(-7.5px) rotate(-45deg); }
+
+        @media (max-width: 900px) {
+            .hamburger { display: flex; }
+            #mainNav {
+                display: none;
+                flex-direction: column;
+                width: 100%;
+                gap: 0;
+                background: var(--white);
+                border-top: 1px solid #E2E8F0;
+                padding: 8px 0;
+                order: 3;
+            }
+            #mainNav.nav-open { display: flex; }
+            #mainNav a {
+                padding: 14px 24px;
+                border-bottom: 1px solid #F1F5F9;
+                font-size: 0.92rem;
+            }
+            #mainNav a::after { display: none; }
+            #mainNav .nav-cta {
+                margin: 10px 24px;
+                text-align: center;
+                justify-content: center;
+            }
+        }
+
+        /* ==================== FOCUS STYLES FOR ACCESSIBILITY ==================== */
+        .gallery-media[role="button"]:focus-visible,
+        .yearbook-frame:focus-visible,
+        .card:focus-visible,
+        .culture-item:focus-visible {
+            outline: 3px solid var(--dot-blue);
+            outline-offset: 2px;
+        }
+
+        /* Improved gradient contrast for card text legibility */
+        .card::before {
+            background: linear-gradient(
+                180deg,
+                rgba(var(--card-rgb), 0.25) 0%,
+                rgba(var(--card-rgb), 0.60) 50%,
+                rgba(var(--card-rgb), 0.92) 100%
+            );
+        }
+
+        /* Lightbox focus trap indicator */
+        .lightbox-close:focus-visible {
+            outline: 3px solid var(--dot-gold);
+            outline-offset: 2px;
+        }
     </style>
 </head>
 <body>
+
+<a href="#main-content" class="skip-to-content">Skip to Main Content</a>
 
 <div class="dot-ribbon"></div>
 
@@ -1219,7 +1317,12 @@
             <span class="brand-badge"></span>
             Lakbay, <span>Novo Ecijano</span>
         </a>
-        <nav id="mainNav">
+        <button class="hamburger" id="hamburgerBtn" aria-label="Toggle navigation menu" aria-expanded="false">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+        <nav id="mainNav" role="navigation" aria-label="Main navigation">
             <a href="#about">About</a>
             <a href="#destinations">Destinations</a>
             <a href="#culture">Culture</a>
@@ -1234,8 +1337,9 @@
 </header>
 
 <!-- ==================== HOMEPAGE VIEW ==================== -->
-<main id="homeView">
+<main id="homeView" role="main">
     <div class="hero" id="home">
+        <span id="main-content"></span>
         <div class="hero-content">
             <span class="hero-kicker">Love Nueva Ecija • Central Luzon</span>
             <h1>Lakbay, Novo Ecijano</h1>
@@ -1262,7 +1366,7 @@
                 </div>
             </div>
             <div class="about-image">
-                <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Jaen_rice_field_(Jaen,_Nueva_Ecija;_07-23-2023).jpg?width=900" alt="Lush green rice fields in Jaen, Nueva Ecija">
+                <img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Jaen_rice_field_(Jaen,_Nueva_Ecija;_07-23-2023).jpg?width=900" alt="Lush green rice fields in Jaen, Nueva Ecija">
                 <div class="img-source">
                     Source: <a href="https://commons.wikimedia.org/wiki/File:Jaen_rice_field_(Jaen,_Nueva_Ecija;_07-23-2023).jpg" target="_blank" rel="noopener">Wikimedia Commons — Patrickroque01 (Jaen, Nueva Ecija)</a>
                 </div>
@@ -1339,7 +1443,7 @@
                 <div class="culture-card-shell">
                     <a href="#culture/festivals" class="culture-item">
                         <div class="culture-img-wrap">
-                            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Taong-Putik_Festival.jpg?width=900" alt="Taong Putik Festival in Aliaga, Nueva Ecija">
+                            <img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Taong-Putik_Festival.jpg?width=900" alt="Taong Putik Festival in Aliaga, Nueva Ecija">
                             <span class="culture-badge">Traditions & Faith</span>
                         </div>
                         <div class="culture-body">
@@ -1355,7 +1459,7 @@
                 <div class="culture-card-shell">
                     <a href="#page/cuisine" class="culture-item">
                         <div class="culture-img-wrap">
-                            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Longganisa_two_varieties.jpg?width=900" alt="Local Longganisa and Cuisine of Nueva Ecija">
+                            <img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Longganisa_two_varieties.jpg?width=900" alt="Local Longganisa and Cuisine of Nueva Ecija">
                             <span class="culture-badge">Food & Flavors</span>
                         </div>
                         <div class="culture-body">
@@ -1371,7 +1475,7 @@
                 <div class="culture-card-shell">
                     <a href="#culture/heritage" class="culture-item">
                         <div class="culture-img-wrap">
-                            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Gapan_Church.jpg?width=900" alt="Three Kings Parish Church in Gapan City, Nueva Ecija">
+                            <img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Gapan_Church.jpg?width=900" alt="Three Kings Parish Church in Gapan City, Nueva Ecija">
                             <span class="culture-badge">History & Crafts</span>
                         </div>
                         <div class="culture-body">
@@ -1484,22 +1588,22 @@
             </div>
             <div class="gallery-grid">
                 <div class="gallery-card">
-                    <div class="gallery-media" onclick="openLightbox('Minalungao Emerald River', 'Nature • General Tinio', 'https://commons.wikimedia.org/wiki/Special:FilePath/Minalungao_National_Park_2.jpg?width=1200', 'Malinaw na emerald waters at matataas na limestone walls na proud eco-tourism gem ng Nueva Ecija.', 'Wikimedia Commons — Minalungao National Park', 'https://commons.wikimedia.org/wiki/File:Minalungao_National_Park_2.jpg')">
-                        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Minalungao_National_Park_2.jpg?width=800" alt="Minalungao National Park">
+                    <div class="gallery-media" role="button" tabindex="0" aria-label="View full photo" onclick="openLightbox('Minalungao Emerald River', 'Nature • General Tinio', 'https://commons.wikimedia.org/wiki/Special:FilePath/Minalungao_National_Park_2.jpg?width=1200', 'Malinaw na emerald waters at matataas na limestone walls na proud eco-tourism gem ng Nueva Ecija.', 'Wikimedia Commons — Minalungao National Park', 'https://commons.wikimedia.org/wiki/File:Minalungao_National_Park_2.jpg')">
+                        <img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Minalungao_National_Park_2.jpg?width=800" alt="Minalungao National Park">
                         <div class="gallery-caption"><span>Nature</span><strong>Sierra Madre River Valleys</strong></div>
                     </div>
                     <div class="img-source">Source: <a href="https://commons.wikimedia.org/wiki/File:Minalungao_National_Park_2.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></div>
                 </div>
                 <div class="gallery-card">
-                    <div class="gallery-media" onclick="openLightbox('Pastillas de Leche (Carabao Milk)', 'Cuisine • Nueva Ecija', 'https://commons.wikimedia.org/wiki/Special:FilePath/Pastillas_made_from_carabao%27s_milk.jpg?width=1200', 'Creamy at malinamnam na gatas ng kalabaw pastillas—paboritong pasalubong ng mga bumibisita sa probinsya.', 'Wikimedia Commons — Pastillas made from carabao milk', 'https://commons.wikimedia.org/wiki/File:Pastillas_made_from_carabao%27s_milk.jpg')">
-                        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Pastillas_made_from_carabao%27s_milk.jpg?width=800" alt="Carabao Milk Pastillas">
+                    <div class="gallery-media" role="button" tabindex="0" aria-label="View full photo" onclick="openLightbox('Pastillas de Leche (Carabao Milk)', 'Cuisine • Nueva Ecija', 'https://commons.wikimedia.org/wiki/Special:FilePath/Pastillas_made_from_carabao%27s_milk.jpg?width=1200', 'Creamy at malinamnam na gatas ng kalabaw pastillas—paboritong pasalubong ng mga bumibisita sa probinsya.', 'Wikimedia Commons — Pastillas made from carabao milk', 'https://commons.wikimedia.org/wiki/File:Pastillas_made_from_carabao%27s_milk.jpg')">
+                        <img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Pastillas_made_from_carabao%27s_milk.jpg?width=800" alt="Carabao Milk Pastillas">
                         <div class="gallery-caption"><span>Cuisine</span><strong>Cabanatuan Classic Flavors</strong></div>
                     </div>
                     <div class="img-source">Source: <a href="https://commons.wikimedia.org/wiki/File:Pastillas_made_from_carabao%27s_milk.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></div>
                 </div>
                 <div class="gallery-card">
-                    <div class="gallery-media" onclick="openLightbox('PhilRice Fields in Muñoz', 'Heritage • Science City of Muñoz', 'https://commons.wikimedia.org/wiki/Special:FilePath/09196jfPhilippine_Rice_Research_Institute_Fields_Mu%C3%B1oz_Nueva_Ecijafvf_10.JPG?width=1200', 'Malawak na bukirin sa Science City of Muñoz na simbolo ng Rice Granary of the Philippines.', 'Wikimedia Commons — Judgefloro', 'https://commons.wikimedia.org/wiki/File:09196jfPhilippine_Rice_Research_Institute_Fields_Mu%C3%B1oz_Nueva_Ecijafvf_10.JPG')">
-                        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/09196jfPhilippine_Rice_Research_Institute_Fields_Mu%C3%B1oz_Nueva_Ecijafvf_10.JPG?width=800" alt="PhilRice Fields in Muñoz, Nueva Ecija">
+                    <div class="gallery-media" role="button" tabindex="0" aria-label="View full photo" onclick="openLightbox('PhilRice Fields in Muñoz', 'Heritage • Science City of Muñoz', 'https://commons.wikimedia.org/wiki/Special:FilePath/09196jfPhilippine_Rice_Research_Institute_Fields_Mu%C3%B1oz_Nueva_Ecijafvf_10.JPG?width=1200', 'Malawak na bukirin sa Science City of Muñoz na simbolo ng Rice Granary of the Philippines.', 'Wikimedia Commons — Judgefloro', 'https://commons.wikimedia.org/wiki/File:09196jfPhilippine_Rice_Research_Institute_Fields_Mu%C3%B1oz_Nueva_Ecijafvf_10.JPG')">
+                        <img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/09196jfPhilippine_Rice_Research_Institute_Fields_Mu%C3%B1oz_Nueva_Ecijafvf_10.JPG?width=800" alt="PhilRice Fields in Muñoz, Nueva Ecija">
                         <div class="gallery-caption"><span>Heritage</span><strong>Rice Granary of the Philippines</strong></div>
                     </div>
                     <div class="img-source">Source: <a href="https://commons.wikimedia.org/wiki/File:09196jfPhilippine_Rice_Research_Institute_Fields_Mu%C3%B1oz_Nueva_Ecijafvf_10.JPG" target="_blank" rel="noopener">Wikimedia Commons — Judgefloro</a></div>
@@ -2614,17 +2718,14 @@
         lightbox.classList.remove('hidden');
     }
 
-    document.getElementById('closeLightbox').addEventListener('click', () => lightbox.classList.add('hidden'));
-    lightbox.addEventListener('click', (e) => {
-        if (e.target === lightbox) lightbox.classList.add('hidden');
-    });
+    /* Original lightbox close handlers moved to focus trap section below */
 
     /* ==================== RENDER SUBPAGE GRIDS & CAROUSELS ==================== */
     function populateCuisineAndRestaurants() {
         document.getElementById('cuisineGrid').innerHTML = cuisineItems.map(item => `
             <div class="entry-card" id="${item.id}">
                 <div class="entry-img">
-                    <img src="${item.image}" alt="${item.title}">
+                    <img loading="lazy" src="${item.image}" alt="${item.title}">
                     <span class="entry-pill">${item.origin}</span>
                 </div>
                 <div class="entry-body">
@@ -2643,7 +2744,7 @@
         document.getElementById('restaurantsGrid').innerHTML = restaurantItems.map(item => `
             <div class="entry-card" id="${item.id}">
                 <div class="entry-img">
-                    <img src="${item.image}" alt="${item.title}">
+                    <img loading="lazy" src="${item.image}" alt="${item.title}">
                     <span class="entry-pill">${item.location}</span>
                 </div>
                 <div class="entry-body">
@@ -2722,8 +2823,8 @@
 
         document.getElementById('fullGalleryGrid').innerHTML = filtered.map((photo, index) => `
             <div class="gallery-card">
-                <div class="gallery-media" data-photo-index="${index}">
-                    <img src="${photo.image}" alt="${photo.title}">
+                <div class="gallery-media" role="button" tabindex="0" aria-label="View full photo" data-photo-index="${index}">
+                    <img loading="lazy" src="${photo.image}" alt="${photo.title}">
                     <div class="gallery-caption">
                         <span>${photo.label}</span>
                         <strong>${photo.title}</strong>
@@ -2823,7 +2924,7 @@
         document.getElementById('cultureEntriesGrid').innerHTML = data.entries.map(entry => `
             <div class="entry-card">
                 <div class="entry-img">
-                    <img src="${entry.image}" alt="${entry.title}">
+                    <img loading="lazy" src="${entry.image}" alt="${entry.title}">
                     <span class="entry-pill">${entry.badge}</span>
                 </div>
                 <div class="entry-body">
@@ -2938,11 +3039,7 @@
     viewport.addEventListener('scroll', updateActiveDot);
 
     /* ==================== LIGHTBOX ESC KEY, CONTACT FORM & INIT ==================== */
-    document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && !lightbox.classList.contains('hidden')) {
-            lightbox.classList.add('hidden');
-        }
-    });
+    /* ESC key handling moved to focus trap section */
 
     document.getElementById('contactForm').addEventListener('submit', (e) => {
         e.preventDefault();
@@ -2950,6 +3047,84 @@
         e.target.reset();
     });
 
+    /* ==================== HAMBURGER MENU TOGGLE ==================== */
+    const hamburgerBtn = document.getElementById('hamburgerBtn');
+    const mainNav = document.getElementById('mainNav');
+
+    hamburgerBtn.addEventListener('click', () => {
+        const isOpen = mainNav.classList.toggle('nav-open');
+        hamburgerBtn.classList.toggle('active');
+        hamburgerBtn.setAttribute('aria-expanded', isOpen);
+    });
+
+    // Close hamburger menu when a nav link is clicked
+    mainNav.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => {
+            mainNav.classList.remove('nav-open');
+            hamburgerBtn.classList.remove('active');
+            hamburgerBtn.setAttribute('aria-expanded', 'false');
+        });
+    });
+
+    /* ==================== LIGHTBOX FOCUS TRAP ==================== */
+    const lightboxFocusableSelector = 'button, [href], input, [tabindex]:not([tabindex="-1"])';
+    let previouslyFocused = null;
+
+    const originalOpenLightbox = openLightbox;
+    window.openLightbox = function(title, label, image, desc, sourceName, sourceUrl) {
+        previouslyFocused = document.activeElement;
+        originalOpenLightbox(title, label, image, desc, sourceName, sourceUrl);
+        // Focus the close button after lightbox opens
+        setTimeout(() => {
+            document.getElementById('closeLightbox').focus();
+        }, 50);
+    };
+
+    function closeLightboxAndRestore() {
+        lightbox.classList.add('hidden');
+        if (previouslyFocused) {
+            previouslyFocused.focus();
+            previouslyFocused = null;
+        }
+    }
+
+    document.getElementById('closeLightbox').addEventListener('click', closeLightboxAndRestore);
+    lightbox.addEventListener('click', (e) => {
+        if (e.target === lightbox) closeLightboxAndRestore();
+    });
+
+    // Trap focus inside lightbox when open
+    lightbox.addEventListener('keydown', (e) => {
+        if (lightbox.classList.contains('hidden')) return;
+        if (e.key === 'Escape') {
+            closeLightboxAndRestore();
+            return;
+        }
+        if (e.key === 'Tab') {
+            const focusable = Array.from(lightbox.querySelectorAll(lightboxFocusableSelector));
+            if (focusable.length === 0) return;
+            const first = focusable[0];
+            const last = focusable[focusable.length - 1];
+            if (e.shiftKey) {
+                if (document.activeElement === first) { e.preventDefault(); last.focus(); }
+            } else {
+                if (document.activeElement === last) { e.preventDefault(); first.focus(); }
+            }
+        }
+    });
+
+    /* ==================== KEYBOARD SUPPORT FOR GALLERY ITEMS ==================== */
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+            const target = e.target;
+            if (target.classList.contains('gallery-media') && target.getAttribute('role') === 'button') {
+                e.preventDefault();
+                target.click();
+            }
+        }
+    });
+
+    /* ==================== INIT ==================== */
     renderYearbookGrid();
     renderContribControls();
     updateDonutChart();
