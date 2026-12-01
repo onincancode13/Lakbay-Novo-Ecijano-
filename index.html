@@ -1303,9 +1303,795 @@
             outline: 3px solid var(--dot-gold);
             outline-offset: 2px;
         }
+
+        /* ==================== STARTUP LOADING ANIMATION (SOLID WHITE, DOT STYLE) ==================== */
+        #startupLoader {
+            position: fixed;
+            inset: 0;
+            z-index: 99999;
+            background: #FFFFFF;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            transition: opacity 0.55s ease, visibility 0.55s ease;
+        }
+        #startupLoader.loader-done {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+        .loader-ribbon-top,
+        .loader-ribbon-bottom {
+            position: absolute;
+            left: 0;
+            right: 0;
+            height: 6px;
+            background: linear-gradient(
+                90deg,
+                var(--dot-blue) 0% 20%,
+                var(--dot-gold) 20% 40%,
+                var(--dot-red) 40% 60%,
+                var(--dot-emerald) 60% 80%,
+                var(--dot-teal) 80% 100%
+            );
+        }
+        .loader-ribbon-top { top: 0; }
+        .loader-ribbon-bottom { bottom: 0; }
+
+        .loader-card {
+            text-align: center;
+            max-width: 440px;
+            width: 100%;
+            background: #FFFFFF;
+        }
+        .loader-emblem {
+            position: relative;
+            width: 92px;
+            height: 92px;
+            margin: 0 auto 22px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .loader-ring {
+            position: absolute;
+            inset: 0;
+            border-radius: 50%;
+            border: 4px solid transparent;
+            border-top-color: var(--dot-blue);
+            border-right-color: var(--dot-gold);
+            border-bottom-color: var(--dot-red);
+            border-left-color: var(--dot-emerald);
+            animation: dotSpin 1.3s cubic-bezier(0.55, 0.15, 0.45, 0.85) infinite;
+        }
+        .loader-ring-inner {
+            position: absolute;
+            inset: 11px;
+            border-radius: 50%;
+            border: 3px dashed var(--dot-teal);
+            opacity: 0.7;
+            animation: dotSpinReverse 2.4s linear infinite;
+        }
+        .loader-sun {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 35% 35%, #FFE047 0%, var(--dot-gold) 65%, var(--dot-amber) 100%);
+            box-shadow: 0 0 0 6px rgba(252, 209, 22, 0.22);
+            animation: sunPulse 1.5s ease-in-out infinite;
+        }
+        @keyframes dotSpin { to { transform: rotate(360deg); } }
+        @keyframes dotSpinReverse { to { transform: rotate(-360deg); } }
+        @keyframes sunPulse {
+            0%, 100% { transform: scale(1); box-shadow: 0 0 0 6px rgba(252, 209, 22, 0.22); }
+            50% { transform: scale(1.08); box-shadow: 0 0 0 12px rgba(252, 209, 22, 0.12); }
+        }
+
+        .loader-kicker {
+            display: inline-block;
+            background: #EFF6FF;
+            color: var(--dot-blue);
+            border: 1px solid #BFDBFE;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.72rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            padding: 5px 14px;
+            border-radius: 50px;
+            margin-bottom: 12px;
+        }
+        .loader-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.75rem;
+            font-weight: 800;
+            color: var(--dot-navy);
+            letter-spacing: -0.02em;
+            margin-bottom: 4px;
+        }
+        .loader-title span { color: var(--dot-blue); }
+        .loader-subtitle {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .loader-progress-track {
+            width: 100%;
+            height: 7px;
+            background: #E2E8F0;
+            border-radius: 50px;
+            overflow: hidden;
+            margin-bottom: 12px;
+        }
+        .loader-progress-bar {
+            width: 0%;
+            height: 100%;
+            border-radius: 50px;
+            background: linear-gradient(90deg, var(--dot-blue), var(--dot-teal), var(--dot-emerald), var(--dot-gold), var(--dot-red));
+            background-size: 200% 100%;
+            transition: width 0.25s ease;
+            animation: weaveSlide 1.8s linear infinite;
+        }
+        @keyframes weaveSlide {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 200% 50%; }
+        }
+        .loader-status {
+            font-size: 0.86rem;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+        .loader-skip {
+            margin-top: 18px;
+            background: none;
+            border: 1px solid #CBD5E1;
+            color: var(--text-muted);
+            font-family: inherit;
+            font-size: 0.76rem;
+            font-weight: 600;
+            padding: 6px 14px;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .loader-skip:hover { border-color: var(--dot-blue); color: var(--dot-blue); }
+
+        /* ==================== NEW USER TUTORIAL (DOT STYLE) ==================== */
+        #tutorialOverlay {
+            position: fixed;
+            inset: 0;
+            z-index: 9500;
+            pointer-events: auto;
+        }
+        .tutorial-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(11, 31, 58, 0.62);
+            backdrop-filter: blur(2px);
+            transition: opacity 0.25s ease;
+        }
+        .tutorial-spotlight {
+            position: fixed;
+            border-radius: 16px;
+            border: 3px solid var(--dot-gold);
+            box-shadow: 0 0 0 9999px rgba(11, 31, 58, 0.64), 0 0 28px rgba(252, 209, 22, 0.55);
+            pointer-events: none;
+            transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+            z-index: 9501;
+        }
+        .tutorial-card {
+            position: fixed;
+            z-index: 9502;
+            width: min(440px, calc(100vw - 32px));
+            background: #FFFFFF;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 24px 60px rgba(11, 31, 58, 0.36);
+            border: 1px solid #E2E8F0;
+            transition: top 0.35s ease, left 0.35s ease, transform 0.35s ease;
+        }
+        .tutorial-card-body { padding: 24px 26px 22px; }
+        .tutorial-top-meta {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+        .tutorial-step-pill {
+            display: inline-block;
+            background: var(--dot-gold);
+            color: var(--dot-navy);
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.72rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            padding: 4px 12px;
+            border-radius: 50px;
+        }
+        .tutorial-close-x {
+            background: #F1F5F9;
+            border: none;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            color: var(--dot-navy);
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.2s ease;
+        }
+        .tutorial-close-x:hover { background: #E2E8F0; }
+        .tutorial-heading {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.28rem;
+            font-weight: 800;
+            color: var(--dot-navy);
+            line-height: 1.25;
+            margin-bottom: 4px;
+        }
+        .tutorial-subheading {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: var(--dot-blue);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 12px;
+        }
+        .tutorial-desc {
+            font-size: 0.94rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+            margin-bottom: 18px;
+        }
+        .tutorial-dots {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 18px;
+        }
+        .tutorial-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #CBD5E1;
+            transition: all 0.25s ease;
+        }
+        .tutorial-dot.active {
+            width: 24px;
+            border-radius: 50px;
+            background: var(--dot-blue);
+        }
+        .tutorial-dot.done { background: var(--dot-emerald); }
+        .tutorial-actions {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+        .tutorial-btn-ghost {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            font-family: inherit;
+            font-size: 0.84rem;
+            font-weight: 700;
+            cursor: pointer;
+            padding: 8px 10px;
+        }
+        .tutorial-btn-ghost:hover { color: var(--dot-red); }
+        .tutorial-btn-group { display: flex; gap: 8px; }
+        .tutorial-btn-prev {
+            padding: 9px 16px;
+            border-radius: 50px;
+            border: 1.5px solid #CBD5E1;
+            background: #FFFFFF;
+            color: var(--dot-navy);
+            font-family: inherit;
+            font-weight: 700;
+            font-size: 0.84rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .tutorial-btn-prev:hover:not(:disabled) { border-color: var(--dot-blue); color: var(--dot-blue); }
+        .tutorial-btn-prev:disabled { opacity: 0.4; cursor: not-allowed; }
+        .tutorial-btn-next {
+            padding: 9px 20px;
+            border-radius: 50px;
+            border: none;
+            background: var(--dot-blue);
+            color: #FFFFFF;
+            font-family: inherit;
+            font-weight: 700;
+            font-size: 0.84rem;
+            cursor: pointer;
+            transition: background 0.2s ease, transform 0.2s ease;
+        }
+        .tutorial-btn-next:hover { background: var(--dot-emerald); transform: translateY(-1px); }
+
+        /* ==================== FLOATING EXPLORER & TOUR DOCK ==================== */
+        .floating-dock {
+            position: fixed;
+            bottom: 18px;
+            right: 18px;
+            z-index: 1500;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 10px;
+        }
+        .floating-pills-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            justify-content: flex-end;
+        }
+        .dock-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 16px;
+            border-radius: 50px;
+            border: 1px solid rgba(11, 31, 58, 0.14);
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(8px);
+            color: var(--dot-navy);
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.78rem;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 8px 24px rgba(11, 31, 58, 0.14);
+            transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+        }
+        .dock-pill:hover { transform: translateY(-2px); border-color: var(--dot-blue); box-shadow: 0 12px 28px rgba(11, 31, 58, 0.2); }
+        .dock-pill.unlocked {
+            background: linear-gradient(135deg, #B91C1C 0%, #15803D 100%);
+            color: #FFFFFF;
+            border-color: var(--dot-gold);
+        }
+        .dock-badge {
+            background: var(--dot-blue);
+            color: #FFFFFF;
+            padding: 2px 8px;
+            border-radius: 50px;
+            font-size: 0.72rem;
+        }
+        .dock-pill.unlocked .dock-badge {
+            background: var(--dot-gold);
+            color: #7F1D1D;
+        }
+        .explorer-panel {
+            width: min(320px, calc(100vw - 36px));
+            background: #FFFFFF;
+            border: 1px solid #E2E8F0;
+            border-radius: 18px;
+            box-shadow: 0 18px 44px rgba(11, 31, 58, 0.2);
+            overflow: hidden;
+        }
+        .explorer-panel-head {
+            background: var(--dot-navy);
+            color: #FFFFFF;
+            padding: 14px 18px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .explorer-panel-head strong { font-family: 'Montserrat', sans-serif; font-size: 0.88rem; }
+        .explorer-panel-head span { font-size: 0.74rem; color: var(--dot-gold); font-weight: 700; }
+        .explorer-panel-body { padding: 14px 16px; }
+        .explorer-panel-sub { font-size: 0.78rem; color: var(--text-muted); margin-bottom: 10px; line-height: 1.45; }
+        .explorer-checklist {
+            list-style: none;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6px;
+            margin-bottom: 12px;
+        }
+        .explorer-checklist a {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 8px;
+            border-radius: 8px;
+            background: #F8FAFC;
+            border: 1px solid #E2E8F0;
+            text-decoration: none;
+            color: var(--dot-navy);
+            font-size: 0.76rem;
+            font-weight: 600;
+            transition: border-color 0.2s ease, background 0.2s ease;
+        }
+        .explorer-checklist a:hover { border-color: var(--dot-blue); background: #EFF6FF; }
+        .explorer-checklist a.visited {
+            background: #ECFDF5;
+            border-color: #A7F3D0;
+            color: #065F46;
+        }
+        .explorer-panel-actions {
+            display: flex;
+            gap: 8px;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .explorer-mini-btn {
+            font-family: inherit;
+            font-size: 0.74rem;
+            font-weight: 700;
+            padding: 6px 12px;
+            border-radius: 50px;
+            border: 1px solid #CBD5E1;
+            background: #FFFFFF;
+            color: var(--text-muted);
+            cursor: pointer;
+        }
+        .explorer-mini-btn:hover { border-color: var(--dot-blue); color: var(--dot-blue); }
+        .explorer-open-ad-btn {
+            font-family: inherit;
+            font-size: 0.74rem;
+            font-weight: 800;
+            padding: 7px 12px;
+            border-radius: 50px;
+            border: none;
+            background: linear-gradient(135deg, #CE1126, #15803D);
+            color: var(--dot-gold);
+            cursor: pointer;
+        }
+
+        /* ==================== NOCHE BUENA POP-UP AD (RED, GREEN, GOLD CHRISTMAS MOTIF) ==================== */
+        #nocheBuenaModal {
+            position: fixed;
+            inset: 0;
+            z-index: 9800;
+            background: rgba(15, 23, 42, 0.78);
+            backdrop-filter: blur(6px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .nb-ad-card {
+            position: relative;
+            max-width: 540px;
+            width: 100%;
+            border-radius: 26px;
+            overflow: hidden;
+            border: 3px solid #FCD116;
+            box-shadow: 0 28px 70px rgba(0, 0, 0, 0.55), 0 0 40px rgba(252, 209, 22, 0.25);
+            background: linear-gradient(145deg, #8B0000 0%, #CE1126 38%, #0F5132 100%);
+            color: #FFFFFF;
+            animation: nbPopIn 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        @keyframes nbPopIn {
+            from { opacity: 0; transform: scale(0.9) translateY(18px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        .nb-holiday-ribbon {
+            height: 8px;
+            width: 100%;
+            background: repeating-linear-gradient(
+                -45deg,
+                #CE1126 0px 14px,
+                #FCD116 14px 28px,
+                #15803D 28px 42px
+            );
+        }
+        .nb-ad-close {
+            position: absolute;
+            top: 18px;
+            right: 18px;
+            z-index: 10;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: 1.5px solid rgba(252, 209, 22, 0.7);
+            background: rgba(0, 0, 0, 0.45);
+            color: #FCD116;
+            font-size: 1.3rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.2s ease, background 0.2s ease;
+        }
+        .nb-ad-close:hover { background: #CE1126; transform: scale(1.08); }
+        .nb-ad-link {
+            display: block;
+            text-decoration: none;
+            color: inherit;
+            padding: 34px 30px 32px;
+            text-align: center;
+            position: relative;
+        }
+        .nb-ad-link::before {
+            content: '✦  ★  ✦';
+            display: block;
+            font-size: 1.1rem;
+            letter-spacing: 0.45em;
+            color: #FCD116;
+            margin-bottom: 10px;
+            text-shadow: 0 2px 10px rgba(252, 209, 22, 0.5);
+        }
+        .nb-ad-badge {
+            display: inline-block;
+            background: #14532D;
+            color: #FCD116;
+            border: 1px solid #FCD116;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.74rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            padding: 5px 15px;
+            border-radius: 50px;
+            margin-bottom: 14px;
+        }
+        .nb-ad-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: clamp(2rem, 5vw, 2.75rem);
+            font-weight: 800;
+            color: #FCD116;
+            text-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
+            line-height: 1.12;
+            margin-bottom: 8px;
+        }
+        .nb-ad-subtitle {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.96rem;
+            font-weight: 700;
+            color: #FFFFFF;
+            letter-spacing: 0.03em;
+            margin-bottom: 16px;
+        }
+        .nb-ad-body {
+            font-size: 0.95rem;
+            color: rgba(255, 255, 255, 0.94);
+            line-height: 1.65;
+            max-width: 450px;
+            margin: 0 auto 24px;
+            background: rgba(0, 0, 0, 0.22);
+            border: 1px solid rgba(252, 209, 22, 0.28);
+            border-radius: 14px;
+            padding: 14px 18px;
+        }
+        .nb-ad-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: linear-gradient(135deg, #FCD116 0%, #F59E0B 100%);
+            color: #5C0A0A;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.92rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            padding: 14px 28px;
+            border-radius: 50px;
+            box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .nb-ad-link:hover .nb-ad-cta {
+            transform: translateY(-2px) scale(1.03);
+            box-shadow: 0 14px 30px rgba(252, 209, 22, 0.35);
+        }
+
+        /* ==================== NOCHE BUENA HOLIDAY GUIDE PAGE (RED, GREEN, GOLD) ==================== */
+        #nocheBuenaPage { background: #FFFDF7; }
+        .nb-hero {
+            background: linear-gradient(135deg, #7F1D1D 0%, #B91C1C 45%, #14532D 100%);
+            color: #FFFFFF;
+            padding: 52px 24px 58px;
+            position: relative;
+            border-bottom: 4px solid #FCD116;
+        }
+        .nb-hero-inner { max-width: 1200px; margin: auto; }
+        .nb-hero-kicker {
+            display: inline-block;
+            background: #FCD116;
+            color: #7F1D1D;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.76rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            padding: 6px 16px;
+            border-radius: 50px;
+            margin-bottom: 14px;
+        }
+        .nb-hero h1 {
+            font-size: clamp(2.1rem, 4.8vw, 3.3rem);
+            font-weight: 800;
+            color: #FCD116;
+            text-shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
+            margin-bottom: 8px;
+        }
+        .nb-hero h2 {
+            font-size: clamp(1.05rem, 2.2vw, 1.35rem);
+            font-weight: 700;
+            color: #FFFFFF;
+            margin-bottom: 14px;
+        }
+        .nb-hero p {
+            max-width: 760px;
+            color: rgba(255, 255, 255, 0.93);
+            font-size: 0.98rem;
+            margin-bottom: 22px;
+        }
+        .nb-jump-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .nb-jump-pill {
+            background: rgba(255, 255, 255, 0.14);
+            border: 1px solid rgba(252, 209, 22, 0.55);
+            color: #FFFFFF;
+            padding: 8px 16px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 0.82rem;
+            font-weight: 700;
+            transition: background 0.2s ease, color 0.2s ease;
+        }
+        .nb-jump-pill:hover { background: #FCD116; color: #7F1D1D; }
+
+        .nb-dest-grid {
+            display: grid;
+            gap: 32px;
+        }
+        .nb-dest-card {
+            background: #FFFFFF;
+            border-radius: 22px;
+            overflow: hidden;
+            border: 2px solid #FDE68A;
+            box-shadow: 0 14px 34px rgba(127, 29, 29, 0.08);
+            display: grid;
+            grid-template-columns: 360px 1fr;
+        }
+        .nb-dest-media {
+            position: relative;
+            min-height: 280px;
+            background: #14532D;
+            display: flex;
+            flex-direction: column;
+        }
+        .nb-dest-media img {
+            width: 100%;
+            flex: 1;
+            object-fit: cover;
+            display: block;
+        }
+        .nb-dest-num {
+            position: absolute;
+            top: 16px;
+            left: 16px;
+            background: linear-gradient(135deg, #CE1126, #991B1B);
+            color: #FCD116;
+            border: 1.5px solid #FCD116;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.74rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            padding: 5px 13px;
+            border-radius: 50px;
+        }
+        .nb-dest-content { padding: 30px 32px; }
+        .nb-dest-header {
+            border-bottom: 2px dashed #FDE68A;
+            padding-bottom: 14px;
+            margin-bottom: 20px;
+        }
+        .nb-dest-place-tag {
+            display: inline-block;
+            color: #15803D;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.78rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            margin-bottom: 4px;
+        }
+        .nb-dest-header h3 {
+            font-size: 1.55rem;
+            color: #7F1D1D;
+            margin-bottom: 2px;
+        }
+        .nb-dest-sub {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: #B45309;
+        }
+        .nb-two-cols {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        .nb-box {
+            padding: 18px 20px;
+            border-radius: 14px;
+        }
+        .nb-box.go {
+            background: #F0FDF4;
+            border: 1px solid #BBF7D0;
+            border-left: 5px solid #15803D;
+        }
+        .nb-box.eat {
+            background: #FEF2F2;
+            border: 1px solid #FECACA;
+            border-left: 5px solid #CE1126;
+        }
+        .nb-box h4 {
+            font-size: 0.96rem;
+            margin-bottom: 4px;
+        }
+        .nb-box.go h4 { color: #14532D; }
+        .nb-box.eat h4 { color: #991B1B; }
+        .nb-box-sub {
+            display: block;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: #B45309;
+            margin-bottom: 10px;
+        }
+        .nb-box p {
+            font-size: 0.92rem;
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        @media (max-width: 960px) {
+            .nb-dest-card { grid-template-columns: 1fr; }
+            .nb-dest-media { min-height: 230px; }
+        }
+        @media (max-width: 680px) {
+            .nb-two-cols { grid-template-columns: 1fr; }
+            .nb-dest-content { padding: 22px 20px; }
+            .floating-dock { bottom: 12px; right: 12px; }
+        }
     </style>
 </head>
 <body>
+
+<!-- ==================== STARTUP LOADING OVERLAY (SOLID WHITE, DOT STYLE) ==================== -->
+<div id="startupLoader" role="status" aria-live="polite" aria-label="Loading Lakbay, Novo Ecijano">
+    <div class="loader-ribbon-top"></div>
+    <div class="loader-card">
+        <div class="loader-emblem" aria-hidden="true">
+            <div class="loader-ring"></div>
+            <div class="loader-ring-inner"></div>
+            <div class="loader-sun"></div>
+        </div>
+        <span class="loader-kicker">Love Nueva Ecija • Love the Philippines</span>
+        <div class="loader-title">Lakbay, <span>Novo Ecijano</span></div>
+        <div class="loader-subtitle">Official Provincial Travel &amp; Heritage Guide</div>
+        <div class="loader-progress-track">
+            <div class="loader-progress-bar" id="loaderProgressBar"></div>
+        </div>
+        <div class="loader-status" id="loaderStatusText">Inihahanda ang iyong paglalakbay sa Nueva Ecija...</div>
+        <button type="button" class="loader-skip" id="loaderSkipBtn">Skip Intro</button>
+    </div>
+    <div class="loader-ribbon-bottom"></div>
+</div>
+<script>
+    if (window.location.hash === '#page/noche-buena') {
+        document.getElementById('startupLoader').classList.add('loader-done');
+    }
+</script>
 
 <a href="#main-content" class="skip-to-content">Skip to Main Content</a>
 
@@ -1880,6 +2666,108 @@
         </section>
     </div>
 </article>
+
+<!-- ==================== NOCHE BUENA CHRISTMAS GUIDE PAGE (NEW TAB DESTINATION) ==================== -->
+<article id="nocheBuenaPage" class="subpage hidden" aria-live="polite">
+    <div class="nb-holiday-ribbon"></div>
+    <div class="nb-hero">
+        <div class="nb-hero-inner">
+            <a href="#home" class="back-btn">&#8592; Back to Main Website</a>
+            <span class="nb-hero-kicker">Holiday Special • Christmas in Nueva Ecija</span>
+            <h1>Noche Buena Na!</h1>
+            <h2>Where to Go and What to Eat Across Our 5 Signature Destinations</h2>
+            <p>Maligayang Pasko! Ipagdiwang ang kapaskuhan at Noche Buena sa Nueva Ecija. Narito ang kumpletong gabay kung saan masarap pumasyal at ano-anong mga pagkaing Novo Ecijano ang dapat ihain sa inyong salo-salo sa limang pangunahing destinasyon ng aming website.</p>
+            <div class="nb-jump-bar" id="nbJumpBar"></div>
+        </div>
+    </div>
+
+    <div class="subpage-body">
+        <div class="section-header">
+            <span class="section-kicker" style="color: #B91C1C;">5 Destinations • Festive Travel &amp; Food</span>
+            <h2 style="color: #7F1D1D;">Holiday Destination &amp; Noche Buena Feast Guide</h2>
+            <p class="section-subtitle">Pumili sa aming limang sikat na destinasyon at alamin ang mga lugar na pwedeng puntahan ngayong Pasko pati ang mga lutuing pampamilya na babagay sa inyong hapag-kainan.</p>
+        </div>
+
+        <div class="nb-dest-grid" id="nocheBuenaGrid"></div>
+
+        <div class="cross-cta" style="background: linear-gradient(135deg, #7F1D1D 0%, #B91C1C 50%, #14532D 100%); border: 2px solid #FCD116;">
+            <div>
+                <h3 style="color: #FCD116;">Plan Your Christmas Road Trip</h3>
+                <p>Bumalik sa aming pangunahing gabay para makita ang season chart, mga detalye ng bawat lugar, at ang kumpletong listahan ng mga lokal na kainan.</p>
+            </div>
+            <a href="#destinations" class="btn-primary">Explore Main Site &#8594;</a>
+        </div>
+    </div>
+</article>
+
+<!-- ==================== NEW USER TUTORIAL OVERLAY (DOT STYLE) ==================== -->
+<div id="tutorialOverlay" class="hidden" role="dialog" aria-modal="true" aria-labelledby="tutorialHeading">
+    <div class="tutorial-backdrop" id="tutorialBackdrop"></div>
+    <div class="tutorial-spotlight hidden" id="tutorialSpotlight"></div>
+    <div class="tutorial-card" id="tutorialCard">
+        <div class="dot-ribbon"></div>
+        <div class="tutorial-card-body">
+            <div class="tutorial-top-meta">
+                <span class="tutorial-step-pill" id="tutorialStepBadge">Step 1 of 7</span>
+                <button type="button" class="tutorial-close-x" id="tutorialCloseBtn" aria-label="Close tutorial">&times;</button>
+            </div>
+            <h3 class="tutorial-heading" id="tutorialHeading">Welcome to Lakbay, Novo Ecijano</h3>
+            <div class="tutorial-subheading" id="tutorialSubheading">Your Interactive Guide to Nueva Ecija</div>
+            <p class="tutorial-desc" id="tutorialDesc"></p>
+            <div class="tutorial-dots" id="tutorialDots"></div>
+            <div class="tutorial-actions">
+                <button type="button" class="tutorial-btn-ghost" id="tutorialSkipBtn">Skip Tour</button>
+                <div class="tutorial-btn-group">
+                    <button type="button" class="tutorial-btn-prev" id="tutorialPrevBtn">&#8592; Back</button>
+                    <button type="button" class="tutorial-btn-next" id="tutorialNextBtn">Next &#8594;</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ==================== FLOATING TOUR & SITE EXPLORER DOCK ==================== -->
+<div class="floating-dock" id="floatingDock">
+    <div class="explorer-panel hidden" id="explorerPanel">
+        <div class="explorer-panel-head">
+            <strong>Site Explorer Progress</strong>
+            <span id="explorerPanelCount">0 / 9 Visited</span>
+        </div>
+        <div class="explorer-panel-body">
+            <p class="explorer-panel-sub">Bisitahin ang lahat ng siyam na bahagi ng website upang lumabas ang espesyal na pamaskong sorpresa!</p>
+            <ul class="explorer-checklist" id="explorerChecklist"></ul>
+            <div class="explorer-panel-actions">
+                <button type="button" class="explorer-mini-btn" id="explorerResetBtn">Reset Progress</button>
+                <button type="button" class="explorer-open-ad-btn hidden" id="explorerReopenAdBtn">Open Holiday Ad</button>
+            </div>
+        </div>
+    </div>
+    <div class="floating-pills-row">
+        <button type="button" class="dock-pill" id="tourReplayBtn" title="Open interactive website tutorial">
+            <span>Site Guide</span>
+        </button>
+        <button type="button" class="dock-pill" id="explorerToggleBtn" aria-expanded="false">
+            <span>Site Explorer</span>
+            <span class="dock-badge" id="explorerBadge">0/9</span>
+        </button>
+    </div>
+</div>
+
+<!-- ==================== NOCHE BUENA NA! CLICKABLE POP-UP AD (RED, GREEN, GOLD) ==================== -->
+<div id="nocheBuenaModal" class="hidden" role="dialog" aria-modal="true" aria-labelledby="nbAdTitle">
+    <div class="nb-ad-card">
+        <div class="nb-holiday-ribbon"></div>
+        <button type="button" class="nb-ad-close" id="nbAdCloseBtn" aria-label="Close holiday ad">&times;</button>
+        <a href="#page/noche-buena" target="_blank" rel="noopener" class="nb-ad-link" id="nbAdLink">
+            <span class="nb-ad-badge">Holiday Special • Nueva Ecija</span>
+            <h2 class="nb-ad-title" id="nbAdTitle">Noche Buena Na!</h2>
+            <div class="nb-ad-subtitle">Where to Go &amp; What to Eat Across 5 Destinations</div>
+            <p class="nb-ad-body">Binisita mo na ang lahat ng bahagi ng aming website! I-click ang paskong gabay na ito upang buksan sa bagong tab ang mga lugar na pwedeng puntahan at mga masasarap na pagkaing pwedeng ihain sa Noche Buena sa limang destinasyon ng Nueva Ecija.</p>
+            <span class="nb-ad-cta">Open Holiday Guide in New Tab &#8599;</span>
+        </a>
+        <div class="nb-holiday-ribbon"></div>
+    </div>
+</div>
 
 <!-- ==================== PHOTO LIGHTBOX MODAL ==================== -->
 <div id="photoLightbox" class="lightbox hidden" role="dialog" aria-modal="true" aria-label="Photo preview">
@@ -2860,7 +3748,8 @@
         cuisine: document.getElementById('cuisinePage'),
         restaurants: document.getElementById('restaurantsPage'),
         gallery: document.getElementById('galleryPage'),
-        members: document.getElementById('membersPage')
+        members: document.getElementById('membersPage'),
+        nocheBuena: document.getElementById('nocheBuenaPage')
     };
 
     function hideAllViews() {
@@ -2971,21 +3860,35 @@
 
     function handleRoute() {
         const hash = window.location.hash || '';
+        const dock = document.getElementById('floatingDock');
+        if (dock) dock.classList.toggle('hidden', hash === '#page/noche-buena');
+
         if (hash.startsWith('#place/')) {
             renderDestinationPage(hash.replace('#place/', ''));
+            if (typeof markSitePartVisited === 'function') markSitePartVisited('destinations');
         } else if (hash.startsWith('#culture/')) {
             renderCulturePage(hash.replace('#culture/', ''));
+            if (typeof markSitePartVisited === 'function') markSitePartVisited('culture');
         } else if (hash === '#page/cuisine') {
             showStaticSubpage('cuisine', 'Local Cuisine', '#page/cuisine');
+            if (typeof markSitePartVisited === 'function') markSitePartVisited('cuisine');
         } else if (hash === '#page/restaurants') {
             showStaticSubpage('restaurants', 'Restaurants', '#page/restaurants');
+            if (typeof markSitePartVisited === 'function') markSitePartVisited('restaurants');
         } else if (hash === '#page/gallery') {
             showStaticSubpage('gallery', 'Photo Gallery', '#page/gallery');
+            if (typeof markSitePartVisited === 'function') markSitePartVisited('gallery');
         } else if (hash === '#page/members') {
             showStaticSubpage('members', 'Members & Contributions', '#page/members');
+            if (typeof markSitePartVisited === 'function') markSitePartVisited('members');
+        } else if (hash === '#page/noche-buena') {
+            showStaticSubpage('nocheBuena', 'Noche Buena Na! Holiday Guide', '#page/noche-buena');
         } else {
             const sectionId = hash.replace('#', '');
             showHomeView(sectionId && sectionId !== 'home' ? sectionId : null);
+            if (sectionId && typeof markSitePartVisited === 'function') {
+                markSitePartVisited(sectionId);
+            }
         }
     }
 
@@ -3124,12 +4027,491 @@
         }
     });
 
+    /* ==================== NOCHE BUENA HOLIDAY GUIDE DATA & RENDERER ==================== */
+    const nocheBuenaDestinations = [
+        {
+            slug: 'minalungao',
+            num: 'Destination 01',
+            municipality: 'General Tinio, Nueva Ecija',
+            title: 'Minalungao National Park',
+            subheading: 'Christmas Limestone Canyon & Emerald River Escape',
+            image: destinations.minalungao.image,
+            sourceName: destinations.minalungao.sourceName,
+            sourceUrl: destinations.minalungao.sourceUrl,
+            whereToGo: 'Magandang simulan ang umaga ng Pasko sa paglalakad sa steel hanging bridge at pag-akyat sa 1,000-Step Cross kung saan ramdam ang malamig na simoy ng Disyembre sa Sierra Madre. Pagkatapos mag-balsa sa malinaw na Peñaranda River, dumaan sa poblacion ng General Tinio upang makita ang mga makukulay na parol at makapag-Simbang Gabi o misa sa Holy Cross Parish.',
+            whatToEat: 'Para sa salo-salong pampamilya sa balsa, mag-order ng bagong ihaw na tilapia at inihaw na liempo mula sa mga lokal na lutuan sa tabi ng ilog. Pagsapit ng gabi sa bayan, huwag palampasin ang mainit na bibingka at puto bumbong sa labas ng simbahan, at magbaon ng matamis na carabao milk pastillas bilang panghimagas sa inyong Noche Buena.'
+        },
+        {
+            slug: 'pantabangan',
+            num: 'Destination 02',
+            municipality: 'Pantabangan, Nueva Ecija',
+            title: 'Pantabangan Dam',
+            subheading: 'Cool Highland Breezes & Lakeside Holiday Lights',
+            image: destinations.pantabangan.image,
+            sourceName: destinations.pantabangan.sourceName,
+            sourceUrl: destinations.pantabangan.sourceUrl,
+            whereToGo: 'Pumunta sa Dam Crest viewdeck bandang hapon upang masilayan ang ginintuang paglubog ng araw at malamig na hanging pang-Disyembre. Bumisita rin sa mga highland lakeside resorts gaya ng Highland Bali na kumikislap sa mga Christmas lights tuwing gabi, at dumaan sa St. Andrew the Apostle Parish sa New Pantabangan para sa mapayapang paggunita ng Pasko.',
+            whatToEat: 'Sa malamig na klima ng Pantabangan, bagay na bagay ang umuusok na bulalo at sinigang sa bayabas sa mga lakeside kainan. Ihain din sa inyong Noche Buena ang bagong huling inihaw na tilapia o bass mula sa lawa, na sinasamahan ng mainit na tsokolateng tablea at kesong puti.'
+        },
+        {
+            slug: 'pangatian',
+            num: 'Destination 03',
+            municipality: 'Cabanatuan City, Nueva Ecija',
+            title: 'Camp Pangatian War Memorial',
+            subheading: 'Heritage Reflections & City Christmas Festivities',
+            image: destinations.pangatian.image,
+            sourceName: destinations.pangatian.sourceName,
+            sourceUrl: destinations.pangatian.sourceUrl,
+            whereToGo: 'Maglaan ng tahimik na umaga sa mapayapang parke at museo ng Camp Pangatian Shrine upang magbigay-pugay sa ating mga bayani. Pagsapit ng gabi, dumiretso sa sentro ng Cabanatuan upang masilayan ang malaking Christmas tree at mga pailaw sa Freedom Park at makisalo sa tradisyonal na Simbang Gabi sa makasaysayang Cabanatuan Cathedral.',
+            whatToEat: 'Ito ang sentro ng Noche Buena feast sa probinsya! Bumili ng pamosong Batotay (matamis na beef longganisa) at Cabanatuan garlic longganisa sa palengke, maghapunan ng crispy pata at kare-kare sa Hapag Vicentico’s, at kumuha ng cheesy ensaymada sa Edna’s Cakeland kasama ang Puno’s Cheese Cashew Ice Cream para sa panghimagas.'
+        },
+        {
+            slug: 'gabaldon',
+            num: 'Destination 04',
+            municipality: 'Gabaldon, Nueva Ecija',
+            title: 'Gabaldon Falls & Dupinga River',
+            subheading: 'Sierra Madre Foothills & Riverside Holiday Picnic',
+            image: destinations.gabaldon.image,
+            sourceName: destinations.gabaldon.sourceName,
+            sourceUrl: destinations.gabaldon.sourceUrl,
+            whereToGo: 'Magdaos ng masayang Christmas picnic kasama ang buong pamilya sa mga nipa kubo sa tabi ng malinaw at malamig na Dupinga River. Maglakad din sa preskong daanan sa loob ng NEUST campus patungong Gabaldon Falls, at dumaan sa mga Christmas-lit roadside stops sa kahabaan ng Bongabon–Gabaldon highway.',
+            whatToEat: 'Mag-ihaw ng pork barbecue, liempo, at sariwang adobong hito sa mga kubo sa tabing-ilog, sabayan ng mga lutong-bahay na gulay mula sa karatig-bayan ng Bongabon. Pagkatapos maligo sa malamig na tubig, magpainit gamit ang bagong timplang highland coffee at mainit na kakanin tulad ng biko at suman.'
+        },
+        {
+            slug: 'mt387',
+            num: 'Destination 05',
+            municipality: 'Carranglan, Nueva Ecija',
+            title: 'Mt. 387 (Batong Amat)',
+            subheading: 'Misty December Sunrise Hike & Mountain Feast',
+            image: destinations.mt387.image,
+            sourceName: destinations.mt387.sourceName,
+            sourceUrl: destinations.mt387.sourceUrl,
+            whereToGo: 'Subukan ang isang di-malilimutang December sunrise hike papuntang Lovers’ Tree sa tuktok ng Mt. 387 kung saan mala-Baguio ang lamig ng hangin at napakalinaw ng tanawin ng bundok. Pagbaba, magpalamig sa Aloha Falls at bisitahin ang St. Nicholas of Tolentino Parish sa poblacion ng Carranglan para sa mga dekorasyong pamasko.',
+            whatToEat: 'Pagbalik sa jump-off point sa Barangay Puncan, magpakain ng mainit na arroz caldo o nilagang baka upang maibalik ang lakas. Para sa handaan pag-uwi, magdala ng mainit na bibingka na may kesong puti at itlog na maalat, at pagsaluhan ang piniritong native longganisa kasama ang mainit na tsokolate.'
+        }
+    ];
+
+    function renderNocheBuenaGuide() {
+        const jumpBar = document.getElementById('nbJumpBar');
+        const grid = document.getElementById('nocheBuenaGrid');
+        if (!jumpBar || !grid) return;
+
+        jumpBar.innerHTML = nocheBuenaDestinations.map((d, i) => `
+            <a href="#nb-dest-${d.slug}" class="nb-jump-pill" onclick="event.preventDefault(); document.getElementById('nb-dest-${d.slug}').scrollIntoView({ behavior: 'smooth', block: 'center' });">${i + 1}. ${d.title}</a>
+        `).join('');
+
+        grid.innerHTML = nocheBuenaDestinations.map(d => `
+            <article class="nb-dest-card" id="nb-dest-${d.slug}">
+                <div class="nb-dest-media">
+                    <span class="nb-dest-num">${d.num}</span>
+                    <img loading="lazy" src="${d.image}" alt="${d.title}">
+                    <div class="img-source">Source: <a href="${d.sourceUrl}" target="_blank" rel="noopener">${d.sourceName}</a></div>
+                </div>
+                <div class="nb-dest-content">
+                    <div class="nb-dest-header">
+                        <span class="nb-dest-place-tag">${d.municipality}</span>
+                        <h3>${d.title}</h3>
+                        <div class="nb-dest-sub">${d.subheading}</div>
+                    </div>
+                    <div class="nb-two-cols">
+                        <div class="nb-box go">
+                            <h4>Where to Go</h4>
+                            <span class="nb-box-sub">Holiday Spots &amp; Activities</span>
+                            <p>${d.whereToGo}</p>
+                        </div>
+                        <div class="nb-box eat">
+                            <h4>What to Eat</h4>
+                            <span class="nb-box-sub">Noche Buena &amp; Local Feast</span>
+                            <p>${d.whatToEat}</p>
+                        </div>
+                    </div>
+                </div>
+            </article>
+        `).join('');
+    }
+
+    /* ==================== STARTUP LOADING ANIMATION (SOLID WHITE, DOT STYLE) ==================== */
+    const loaderEl = document.getElementById('startupLoader');
+    const loaderBar = document.getElementById('loaderProgressBar');
+    const loaderStatus = document.getElementById('loaderStatusText');
+    const loaderSkipBtn = document.getElementById('loaderSkipBtn');
+    let loaderFinished = false;
+
+    function finishStartupLoader() {
+        if (loaderFinished) return;
+        loaderFinished = true;
+        if (loaderBar) loaderBar.style.width = '100%';
+        if (loaderEl) loaderEl.classList.add('loader-done');
+        setTimeout(() => {
+            maybeStartFirstTimeTutorial();
+            observeHomeSections();
+        }, 380);
+    }
+
+    if (window.location.hash === '#page/noche-buena') {
+        loaderFinished = true;
+        if (loaderEl) loaderEl.classList.add('loader-done');
+    } else {
+        const stages = [
+            { pct: 35, delay: 120, text: 'Inihahanda ang iyong paglalakbay sa Nueva Ecija...' },
+            { pct: 72, delay: 580, text: 'Binubuksan ang mga destinasyon, kultura, at lutuin...' },
+            { pct: 100, delay: 1120, text: 'Handa na ang iyong gabay!' }
+        ];
+        stages.forEach(s => {
+            setTimeout(() => {
+                if (!loaderFinished && loaderBar && loaderStatus) {
+                    loaderBar.style.width = `${s.pct}%`;
+                    loaderStatus.textContent = s.text;
+                }
+            }, s.delay);
+        });
+        const loaderTimer = setTimeout(finishStartupLoader, 1650);
+        if (loaderSkipBtn) {
+            loaderSkipBtn.addEventListener('click', () => {
+                clearTimeout(loaderTimer);
+                finishStartupLoader();
+            });
+        }
+    }
+
+    /* ==================== NEW USER INTERACTIVE TUTORIAL (ENGLISH HEADINGS, TAGALOG BODY) ==================== */
+    const TUTORIAL_SEEN_KEY = 'lakbay_tutorial_seen_v1';
+    const tutorialOverlay = document.getElementById('tutorialOverlay');
+    const tutorialSpotlight = document.getElementById('tutorialSpotlight');
+    const tutorialCard = document.getElementById('tutorialCard');
+    const tutorialStepBadge = document.getElementById('tutorialStepBadge');
+    const tutorialHeading = document.getElementById('tutorialHeading');
+    const tutorialSubheading = document.getElementById('tutorialSubheading');
+    const tutorialDesc = document.getElementById('tutorialDesc');
+    const tutorialDots = document.getElementById('tutorialDots');
+    const tutorialPrevBtn = document.getElementById('tutorialPrevBtn');
+    const tutorialNextBtn = document.getElementById('tutorialNextBtn');
+
+    const tutorialSteps = [
+        {
+            target: null,
+            heading: 'Welcome to Lakbay, Novo Ecijano',
+            subheading: 'Your Official Interactive Travel Guide',
+            body: 'Maligayang pagdating! Hayaan mong gabayan ka namin sa iba’t ibang bahagi ng aming website upang madali mong madiskubre ang ganda, kasaysayan, at masasarap na pagkain sa Nueva Ecija.'
+        },
+        {
+            target: 'header',
+            heading: 'Top Navigation Menu',
+            subheading: 'Quick Access to All Sections & Pages',
+            body: 'Gamitin ang menu sa itaas para lumipat sa About, Destinations, Culture, Travel Guide, o buksan ang mga nakalaang pahina para sa Cuisine, Restaurants, Gallery, at Members.'
+        },
+        {
+            target: '#destinations',
+            heading: 'Top Destinations Carousel',
+            subheading: 'Five Must-Visit Places in Nueva Ecija',
+            body: 'I-click ang kahit anong destination card—gaya ng Minalungao, Pantabangan Dam, Camp Pangatian, Gabaldon Falls, o Mt. 387—para mabasa ang buong gabay, direksyon, at mga paalala.'
+        },
+        {
+            target: '#culture',
+            heading: 'Culture & Living Heritage',
+            subheading: 'Vibrant Festivals, Churches & Crafts',
+            body: 'Kilalanin dito ang mga makukulay na pista tulad ng Taong Putik at Tanduyong, mga lumang simbahan, at tradisyonal na gawang-kamay ng mga Novo Ecijano.'
+        },
+        {
+            target: '#travel-guide',
+            heading: 'Seasonal Travel Guide & Budget',
+            subheading: 'Best Time to Visit & Estimated Costs',
+            body: 'Tingnan sa bahaging ito ang pinakamainam na buwan para bumisita at ang tinatayang gastos bawat destinasyon upang handa at swak sa budget ang iyong lakad.'
+        },
+        {
+            target: '#gallery',
+            heading: 'Gallery Highlights & Contact Form',
+            subheading: 'Visual Showcase & Trip Planning Support',
+            body: 'I-click ang mga larawan para mapalaki o pumunta sa buong Gallery, at huwag kalimutang mag-iwan ng mensahe sa Contact Us kung kailangan mo ng karagdagang gabay.'
+        },
+        {
+            target: '#explorerToggleBtn',
+            heading: 'Explore All Parts for a Holiday Surprise',
+            subheading: 'Visit All 9 Sections to Unlock Our Gift',
+            body: 'Bisitahin ang lahat ng siyam na bahagi ng aming website—makikita mo ang iyong progreso sa Site Explorer pill na ito—upang lumabas ang isang espesyal na pamaskong paalala!'
+        }
+    ];
+
+    let currentTutorialStep = 0;
+
+    function positionTutorialStep(step) {
+        const targetEl = step.target ? document.querySelector(step.target) : null;
+        const vw = window.innerWidth;
+        const vh = window.innerHeight;
+
+        if (!targetEl) {
+            tutorialSpotlight.classList.add('hidden');
+            tutorialCard.style.top = '50%';
+            tutorialCard.style.left = '50%';
+            tutorialCard.style.transform = 'translate(-50%, -50%)';
+            return;
+        }
+
+        const rect = targetEl.getBoundingClientRect();
+        const pad = 8;
+        tutorialSpotlight.classList.remove('hidden');
+        tutorialSpotlight.style.top = `${Math.max(4, rect.top - pad)}px`;
+        tutorialSpotlight.style.left = `${Math.max(4, rect.left - pad)}px`;
+        tutorialSpotlight.style.width = `${Math.min(vw - 8, rect.width + pad * 2)}px`;
+        tutorialSpotlight.style.height = `${Math.min(vh - 8, rect.height + pad * 2)}px`;
+
+        tutorialCard.style.transform = 'none';
+        const cardW = tutorialCard.offsetWidth || Math.min(440, vw - 32);
+        const cardH = tutorialCard.offsetHeight || 300;
+        const leftPos = Math.max(16, Math.min(vw - cardW - 16, rect.left + (rect.width - cardW) / 2));
+
+        let topPos;
+        if (rect.bottom + cardH + 24 <= vh) {
+            topPos = rect.bottom + 16;
+        } else if (rect.top - cardH - 24 >= 0) {
+            topPos = rect.top - cardH - 16;
+        } else {
+            topPos = Math.max(16, vh - cardH - 18);
+        }
+
+        tutorialCard.style.left = `${leftPos}px`;
+        tutorialCard.style.top = `${topPos}px`;
+    }
+
+    function renderTutorialStep() {
+        const step = tutorialSteps[currentTutorialStep];
+        tutorialStepBadge.textContent = `Step ${currentTutorialStep + 1} of ${tutorialSteps.length}`;
+        tutorialHeading.textContent = step.heading;
+        tutorialSubheading.textContent = step.subheading;
+        tutorialDesc.textContent = step.body;
+
+        tutorialDots.innerHTML = tutorialSteps.map((_, idx) => {
+            const cls = idx === currentTutorialStep ? 'active' : (idx < currentTutorialStep ? 'done' : '');
+            return `<span class="tutorial-dot ${cls}"></span>`;
+        }).join('');
+
+        tutorialPrevBtn.disabled = currentTutorialStep === 0;
+        tutorialNextBtn.textContent = currentTutorialStep === tutorialSteps.length - 1 ? 'Finish Tour ✓' : 'Next →';
+
+        const targetEl = step.target ? document.querySelector(step.target) : null;
+        if (targetEl && step.target !== 'header' && step.target !== '#explorerToggleBtn') {
+            targetEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            setTimeout(() => positionTutorialStep(step), 360);
+        } else {
+            if (step.target === 'header') {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+            setTimeout(() => positionTutorialStep(step), 80);
+        }
+    }
+
+    function startTutorial(force = false) {
+        if (!force && localStorage.getItem(TUTORIAL_SEEN_KEY) === '1') return;
+        if (window.location.hash === '#page/noche-buena') return;
+
+        // Ensure homepage is visible when running the tour
+        if (views.home.classList.contains('hidden')) {
+            window.location.hash = '#home';
+            showHomeView();
+        }
+        currentTutorialStep = 0;
+        tutorialOverlay.classList.remove('hidden');
+        renderTutorialStep();
+    }
+
+    function maybeStartFirstTimeTutorial() {
+        if (window.location.hash === '#page/noche-buena') return;
+        if (!localStorage.getItem(TUTORIAL_SEEN_KEY)) {
+            startTutorial(true);
+        }
+    }
+
+    function closeTutorial() {
+        tutorialOverlay.classList.add('hidden');
+        localStorage.setItem(TUTORIAL_SEEN_KEY, '1');
+    }
+
+    tutorialNextBtn.addEventListener('click', () => {
+        if (currentTutorialStep < tutorialSteps.length - 1) {
+            currentTutorialStep += 1;
+            renderTutorialStep();
+        } else {
+            closeTutorial();
+        }
+    });
+
+    tutorialPrevBtn.addEventListener('click', () => {
+        if (currentTutorialStep > 0) {
+            currentTutorialStep -= 1;
+            renderTutorialStep();
+        }
+    });
+
+    document.getElementById('tutorialSkipBtn').addEventListener('click', closeTutorial);
+    document.getElementById('tutorialCloseBtn').addEventListener('click', closeTutorial);
+    document.getElementById('tourReplayBtn').addEventListener('click', () => startTutorial(true));
+
+    window.addEventListener('resize', () => {
+        if (!tutorialOverlay.classList.contains('hidden')) {
+            positionTutorialStep(tutorialSteps[currentTutorialStep]);
+        }
+    });
+    window.addEventListener('scroll', () => {
+        if (!tutorialOverlay.classList.contains('hidden')) {
+            positionTutorialStep(tutorialSteps[currentTutorialStep]);
+        }
+    }, { passive: true });
+
+    /* ==================== SITE EXPLORER TRACKER & NOCHE BUENA POP-UP AD ==================== */
+    const SITE_PARTS = [
+        { key: 'about', label: 'About', href: '#about' },
+        { key: 'destinations', label: 'Destinations', href: '#destinations' },
+        { key: 'culture', label: 'Culture', href: '#culture' },
+        { key: 'travel-guide', label: 'Travel Guide', href: '#travel-guide' },
+        { key: 'cuisine', label: 'Cuisine', href: '#page/cuisine' },
+        { key: 'restaurants', label: 'Restaurants', href: '#page/restaurants' },
+        { key: 'gallery', label: 'Gallery', href: '#page/gallery' },
+        { key: 'members', label: 'Members', href: '#page/members' },
+        { key: 'contact', label: 'Contact', href: '#contact' }
+    ];
+    const VISITED_KEY = 'lakbay_visited_parts_v1';
+    const NB_AD_SHOWN_KEY = 'lakbay_nb_ad_shown_v1';
+
+    let visitedParts = new Set();
+    try {
+        const saved = JSON.parse(localStorage.getItem(VISITED_KEY) || '[]');
+        if (Array.isArray(saved)) {
+            saved.forEach(k => {
+                if (SITE_PARTS.some(p => p.key === k)) visitedParts.add(k);
+            });
+        }
+    } catch (e) {}
+
+    const explorerBadge = document.getElementById('explorerBadge');
+    const explorerPanelCount = document.getElementById('explorerPanelCount');
+    const explorerChecklist = document.getElementById('explorerChecklist');
+    const explorerToggleBtn = document.getElementById('explorerToggleBtn');
+    const explorerPanel = document.getElementById('explorerPanel');
+    const explorerReopenAdBtn = document.getElementById('explorerReopenAdBtn');
+    const nocheBuenaModal = document.getElementById('nocheBuenaModal');
+
+    function renderExplorerUI() {
+        const count = visitedParts.size;
+        const total = SITE_PARTS.length;
+        const allDone = count >= total;
+
+        if (explorerBadge) explorerBadge.textContent = `${count}/${total}`;
+        if (explorerPanelCount) explorerPanelCount.textContent = `${count} / ${total} Visited`;
+        if (explorerToggleBtn) explorerToggleBtn.classList.toggle('unlocked', allDone);
+        if (explorerReopenAdBtn) explorerReopenAdBtn.classList.toggle('hidden', !allDone);
+
+        if (explorerChecklist) {
+            explorerChecklist.innerHTML = SITE_PARTS.map(p => {
+                const isDone = visitedParts.has(p.key);
+                return `<li><a href="${p.href}" class="${isDone ? 'visited' : ''}"><span>${isDone ? '✓' : '○'}</span><span>${p.label}</span></a></li>`;
+            }).join('');
+        }
+    }
+
+    function openNocheBuenaAd() {
+        if (window.location.hash === '#page/noche-buena') return;
+        nocheBuenaModal.classList.remove('hidden');
+        localStorage.setItem(NB_AD_SHOWN_KEY, '1');
+    }
+
+    function markSitePartVisited(partKey) {
+        if (!SITE_PARTS.some(p => p.key === partKey)) return;
+        if (window.location.hash === '#page/noche-buena') return;
+
+        const prevSize = visitedParts.size;
+        visitedParts.add(partKey);
+        if (visitedParts.size !== prevSize) {
+            localStorage.setItem(VISITED_KEY, JSON.stringify(Array.from(visitedParts)));
+            renderExplorerUI();
+
+            if (visitedParts.size === SITE_PARTS.length && !localStorage.getItem(NB_AD_SHOWN_KEY)) {
+                setTimeout(openNocheBuenaAd, 450);
+            }
+        }
+    }
+
+    let homeObserverStarted = false;
+    function observeHomeSections() {
+        if (homeObserverStarted) return;
+        homeObserverStarted = true;
+        const homeSectionKeys = ['about', 'destinations', 'culture', 'travel-guide', 'gallery', 'contact'];
+
+        if ('IntersectionObserver' in window) {
+            const observer = new IntersectionObserver((entries) => {
+                if (views.home.classList.contains('hidden')) return;
+                if (!loaderFinished) return;
+                if (!tutorialOverlay.classList.contains('hidden')) return;
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        markSitePartVisited(entry.target.id);
+                    }
+                });
+            }, { threshold: 0.28 });
+
+            homeSectionKeys.forEach(id => {
+                const el = document.getElementById(id);
+                if (el) observer.observe(el);
+            });
+        }
+    }
+
+    explorerToggleBtn.addEventListener('click', () => {
+        const isHidden = explorerPanel.classList.toggle('hidden');
+        explorerToggleBtn.setAttribute('aria-expanded', String(!isHidden));
+    });
+
+    explorerReopenAdBtn.addEventListener('click', () => {
+        explorerPanel.classList.add('hidden');
+        openNocheBuenaAd();
+    });
+
+    document.getElementById('explorerResetBtn').addEventListener('click', () => {
+        visitedParts.clear();
+        localStorage.removeItem(VISITED_KEY);
+        localStorage.removeItem(NB_AD_SHOWN_KEY);
+        renderExplorerUI();
+    });
+
+    document.getElementById('nbAdLink').addEventListener('click', () => {
+        setTimeout(() => nocheBuenaModal.classList.add('hidden'), 150);
+    });
+
+    explorerChecklist.addEventListener('click', (e) => {
+        if (e.target.closest('a')) {
+            explorerPanel.classList.add('hidden');
+            explorerToggleBtn.setAttribute('aria-expanded', 'false');
+        }
+    });
+
+    document.getElementById('nbAdCloseBtn').addEventListener('click', (e) => {
+        e.stopPropagation();
+        nocheBuenaModal.classList.add('hidden');
+    });
+
+    nocheBuenaModal.addEventListener('click', (e) => {
+        if (e.target === nocheBuenaModal) {
+            nocheBuenaModal.classList.add('hidden');
+        }
+    });
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+            if (!nocheBuenaModal.classList.contains('hidden')) {
+                nocheBuenaModal.classList.add('hidden');
+            } else if (!tutorialOverlay.classList.contains('hidden')) {
+                closeTutorial();
+            }
+        }
+    });
+
     /* ==================== INIT ==================== */
     renderYearbookGrid();
     renderContribControls();
     updateDonutChart();
     populateCuisineAndRestaurants();
     renderGallery('all');
+    renderNocheBuenaGuide();
+    renderExplorerUI();
     window.addEventListener('hashchange', handleRoute);
     handleRoute();
 </script>
